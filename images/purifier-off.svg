@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0c1118;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#161f2c;stop-opacity:1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="65%" r="35%">
+      <stop offset="0%" style="stop-color:#233042;stop-opacity:0.5"/>
+      <stop offset="100%" style="stop-color:transparent;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <ellipse cx="300" cy="340" rx="80" ry="12" fill="#1a2535" opacity="0.8"/>
+  <rect x="240" y="120" width="120" height="210" rx="60" fill="#1e2a3a" stroke="#2a3b50" stroke-width="2"/>
+  <rect x="255" y="140" width="90" height="60" rx="45" fill="#161f2c" stroke="#233042" stroke-width="1.5"/>
+  <circle cx="300" cy="280" r="8" fill="#3a4654" opacity="0.7"/>
+  <line x1="280" y1="220" x2="320" y2="220" stroke="#233042" stroke-width="1" opacity="0.5"/>
+  <line x1="275" y1="235" x2="325" y2="235" stroke="#233042" stroke-width="1" opacity="0.4"/>
+  <line x1="280" y1="250" x2="320" y2="250" stroke="#233042" stroke-width="1" opacity="0.3"/>
+  <text x="300" y="375" text-anchor="middle" fill="#3a4654" font-family="Inter, sans-serif" font-size="13" font-weight="500">Air Purifier · OFF</text>
+</svg>

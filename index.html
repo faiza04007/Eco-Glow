@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoGlow | Smart Home Control Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="brand">Eco<span>Glow</span></div>
+    <div class="greeting">Welcome Back, User!</div>
+  </header>
+
+  <!-- STATUS BANNER -->
+  <section class="status-banner">
+    <h1>Your Smart Home at a Glance</h1>
+    <div class="status-badge">Status: Eco-Optimized</div>
+  </section>
+
+<!-- METRICS BAR -->
+  <section class="metrics-bar">
+    <div class="metric-card devices">
+      <div class="metric-label">Active Devices</div>
+      <div class="metric-value" id="deviceCount">0</div>
+    </div>
+    <div class="metric-card power">
+      <div class="metric-label">Live Power Load</div>
+      <div class="metric-value"><span id="powerCount">0</span> <span class="metric-unit">W</span></div>
+    </div>
+  </section>
+
+<!-- APPLIANCE CONTROL GRID -->
+  <section class="controls-section">
+    <h2>Appliance Controls</h2>
+    <div class="appliance-grid">
+
+      <!-- Card 1: Smart AC -->
+      <div class="appliance-card" data-power="1200">
+        <div class="appliance-image">
+          <img class="img-default" src="images/ac-off.png" alt="Smart AC Off">
+          <img class="img-hover" src="images/ac-on.png" alt="Smart AC On">
+        </div>
+        <div class="card-top">
+          <div class="appliance-name">Smart AC</div>
+          <div class="indicator"></div>
+        </div>
+        <div class="appliance-status">Status: OFF</div>
+        <button class="toggle-btn">Turn ON</button>
+      </div>
+
+      <!-- Card 2: Living Room Lights -->
+      <div class="appliance-card" data-power="60">
+        <div class="appliance-image">
+          <img class="img-default" src="images/lights-off.png" alt="Lights Off">
+          <img class="img-hover" src="images/lights-on.png" alt="Lights On">
+        </div>
+        <div class="card-top">
+          <div class="appliance-name">Living Room Lights</div>
+          <div class="indicator"></div>
+        </div>
+        <div class="appliance-status">Status: OFF</div>
+        <button class="toggle-btn">Turn ON</button>
+      </div>
+
+      <!-- Card 3: Gaming Console -->
+      <div class="appliance-card" data-power="300">
+        <div class="appliance-image">
+          <img class="img-default" src="images/console-off.png" alt="Console Off">
+          <img class="img-hover" src="images/console-on.png" alt="Console On">
+        </div>
+        <div class="card-top">
+          <div class="appliance-name">Gaming Console</div>
+          <div class="indicator"></div>
+        </div>
+        <div class="appliance-status">Status: OFF</div>
+        <button class="toggle-btn">Turn ON</button>
+      </div>
+
+      <!-- Card 4: Air Purifier -->
+      <div class="appliance-card" data-power="80">
+        <div class="appliance-image">
+          <img class="img-default" src="images/purifier-off.svg" alt="Purifier Off">
+          <img class="img-hover" src="images/purifier-on.svg" alt="Purifier On">
+        </div>
+        <div class="card-top">
+          <div class="appliance-name">Air Purifier</div>
+          <div class="indicator"></div>
+        </div>
+        <div class="appliance-status">Status: OFF</div>
+        <button class="toggle-btn">Turn ON</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Eco<span>Glow</span></div>
+      <nav class="footer-links">
+        <a href="#">Dashboard</a>
+        <a href="#">Devices</a>
+        <a href="#">Energy Reports</a>
+        <a href="#">Settings</a>
+      </nav>
+    </div>
+    <div class="footer-note">&copy; 2026 EcoGlow Smart Home System — All devices monitored in real-time.</div>
+  </footer>
+
+ <!-- JAVASCRIPT LOGIC -->
+  <script>
+  
+    const deviceCountEl = document.getElementById('deviceCount');
+    const powerCountEl = document.getElementById('powerCount');
+
+  
+    const deviceMetricBox = deviceCountEl.closest('.metric-value');
+    const powerMetricBox = powerCountEl.closest('.metric-value');
+
+ 
+    function triggerPop(el) {
+      el.classList.remove('pop');
+
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }
+
+    let activeDevices = 0;
+    let totalPower = 0;
+
+    const applianceCards = document.querySelectorAll('.appliance-card');
+
+    applianceCards.forEach((card) => {
+      const button = card.querySelector('.toggle-btn');
+      const statusText = card.querySelector('.appliance-status');
+
+      const powerValue = parseInt(card.getAttribute('data-power'), 10);
+
+      button.addEventListener('click', () => {
+      
+        const isActive = card.classList.contains('active-device');
+
+        if (!isActive) {
+          //  Turning the device ON
+          card.classList.add('active-device');
+          statusText.textContent = 'Status: ON';
+          button.textContent = 'Turn OFF';
+
+          activeDevices += 1;
+          totalPower += powerValue;
+        } else {
+          // Turning the device OFF
+          card.classList.remove('active-device');
+          statusText.textContent = 'Status: OFF';
+          button.textContent = 'Turn ON';
+
+          activeDevices -= 1;
+          totalPower -= powerValue;
+        }
+
+        deviceCountEl.textContent = activeDevices;
+        powerCountEl.textContent = totalPower;
+
+        triggerPop(deviceMetricBox);
+        triggerPop(powerMetricBox);
+      });
+    });
+  </script>
+
+</body>
+</html>
